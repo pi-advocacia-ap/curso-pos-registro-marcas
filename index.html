@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pós-Registro de Marcas</title>
+<meta name="claude:search" content="Site de curso on-line Advocacia Estratégica no Pós-Registro de Marcas, com sete módulos em slides, avaliação final de dez questões e emissão de certificado. O aluno navega pelos módulos, marca o progresso, faz o quiz com correção imediata e gera o certificado. Visual azul-marinho e dourado, como uma plataforma de ensino a distância ou um ambiente virtual de aprendizagem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#13284a;--deep:#0c1a33;--gold:#b8923a;--gold2:#d9b45a;--bg:light-dark(#ffffff,#0b1527);--soft:light-dark(#f3f1ea,#122038);--ink:light-dark(#14213a,#e9edf5);--mute:light-dark(#55607a,#a9b3c7);--line:light-dark(#dcd8cc,#26375a);--ok:light-dark(#1f7a4d,#5fd39a);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.08;margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+button,.btn{font:600 15px/1 Inter,system-ui,sans-serif;min-height:44px;padding:0 20px;border-radius:8px;border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn-gold{background:var(--gold2);color:#1a1405}.btn-gold:hover{background:#e6c370}
+.btn-line{background:transparent;color:inherit;border-color:currentColor}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.band{padding-block:clamp(32px,5vw,72px)}
+.muted{color:var(--mute)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;border-bottom:1px solid #22385f}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:.2px;margin-right:auto}
+.brand svg{flex:none}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{padding:10px 12px;border-radius:6px;text-decoration:none;font-weight:500;color:#cfd8ea}
+.nav a[aria-current=page]{color:#fff;background:#1d3460}
+.prog{display:flex;align-items:center;gap:8px;font-size:13px;color:#cfd8ea}
+.prog i{display:block;width:88px;height:6px;border-radius:3px;background:#24385c;overflow:hidden}
+.prog b{display:block;height:100%;background:var(--gold2);width:0}
+@media(max-width:720px){.nav a{padding:8px 9px;font-size:14px}.prog{width:100%;padding-bottom:10px}.prog i{flex:1}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#d9b45a" stroke-width="2"/><text x="15" y="20" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#d9b45a">R</text></svg>
+      <span>Pós-Registro de Marcas</span>
+    </a>
+    <nav class="nav" aria-label="Seções do curso">
+      <a href="#inicio" data-nav="inicio">Início</a>
+      <a href="#modulos" data-nav="modulos">Módulos</a>
+      <a href="#apostila" data-nav="apostila">Apostila</a>
+      <a href="#avaliacao" data-nav="avaliacao">Avaliação</a>
+      <a href="#certificado" data-nav="certificado">Certificado</a>
+    </nav>
+    <div class="prog" aria-live="polite"><i><b id="progBar"></b></i><span id="progTxt">0 de 7 módulos</span></div>
+  </div>
+</header>
+
+<main id="app">
+
+<!-- ======================= INÍCIO ======================= -->
+<section id="v-inicio" data-view="inicio">
+<style>
+.hero{background:var(--deep);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,52px);color:#fff}
+.hero p.lead{font-size:17px;color:#cfd8ea;max-width:34em;margin:18px 0 26px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:#a9b7d3;margin-top:22px}
+.hero .meta b{color:#fff;font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta .btn-line{color:#fff}
+.life{margin:0;background:#10213f;border:1px solid #223a63;border-radius:14px;padding:18px 18px 8px}
+.life h2{font:600 15px/1.3 Inter,sans-serif;color:#d9b45a;margin-bottom:6px}
+.life svg{width:100%;height:auto;display:block}
+.life a{text-decoration:none}
+.life figcaption{font-size:14px;color:#a9b7d3;padding:4px 2px 10px}
+.life a:hover text.lbl,.life a:focus text.lbl{fill:#fff;text-decoration:underline}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>Advocacia Estratégica no Pós-Registro de Marcas</h1>
+      <p class="lead">Curso de formação profissional para a advocacia sobre tudo o que acontece depois da concessão do registro no INPI: prorrogação, defesa contra caducidade, nulidade, transferência, gestão cadastral, alto renome e Protocolo de Madri.</p>
+      <div class="cta">
+        <a class="btn btn-gold" id="ctaStart" href="#modulo-1">Começar pelo Módulo 1</a>
+        <a class="btn btn-line" href="#modulos">Ver os 7 módulos</a>
+        <a class="btn btn-line" href="material/apostila-pos-registro-marcas.pdf" data-apostila target="_blank" rel="noopener">Baixar a apostila (PDF)</a>
+      </div>
+      <div class="meta">
+        <span><b>7</b> módulos</span><span><b>54</b> slides</span><span><b>Apostila</b> de 33 páginas</span><span><b>10</b> questões na avaliação final</span><span>Aprovação com <b>70%</b></span>
+      </div>
+    </div>
+    <figure class="life" aria-labelledby="lifeCap">
+      <h2 id="lifeCap">O ciclo de vida do registro e onde cada módulo atua</h2>
+      <svg id="lifeSvg" viewBox="0 0 600 300" role="img" aria-label="Linha do tempo do registro de marca: concessão, prazo de 180 dias para nulidade, 5 anos para caducidade, prorrogação no 10º ano e prazo extraordinário de 6 meses">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#d9b45a"/><stop offset="1" stop-color="#b8923a"/></linearGradient>
+        </defs>
+        <g transform="translate(20 8)">
+          <rect x="7" y="7" width="168" height="116" rx="6" fill="#06101f" opacity=".55"/>
+          <rect width="168" height="116" rx="6" fill="#f6f1e2"/>
+          <rect x="8" y="8" width="152" height="100" rx="3" fill="none" stroke="#b8923a" stroke-width="1.6"/>
+          <rect x="24" y="22" width="120" height="8" rx="2" fill="#13284a"/>
+          <rect x="38" y="38" width="92" height="5" rx="2" fill="#9aa3b5"/>
+          <rect x="28" y="50" width="112" height="5" rx="2" fill="#c3c8d3"/>
+          <rect x="28" y="61" width="80" height="5" rx="2" fill="#c3c8d3"/>
+          <circle cx="128" cy="84" r="16" fill="url(#g1)"/><circle cx="128" cy="84" r="10" fill="none" stroke="#7a5d1c" stroke-width="1.3"/>
+          <text x="128" y="89" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#5b4413">R</text>
+          <path d="M119 98 l-5 16 l9 -4 l5 7 l2 -16z" fill="#9a7a2e"/>
+        </g>
+        <text x="215" y="46" font-family="Inter,sans-serif" font-size="17" font-weight="600" fill="#e9edf5">Certificado publicado na RPI:</text>
+        <text x="215" y="70" font-family="Inter,sans-serif" font-size="16" fill="#a9b7d3">marco zero da proteção e início</text>
+        <text x="215" y="92" font-family="Inter,sans-serif" font-size="16" fill="#a9b7d3">da vigência de 10 anos (art. 133)</text>
+        <line x1="34" y1="200" x2="580" y2="200" stroke="#2b4675" stroke-width="5" stroke-linecap="round"/>
+        <line x1="34" y1="200" x2="470" y2="200" stroke="url(#g1)" stroke-width="5" stroke-linecap="round"/>
+        <rect x="410" y="184" width="60" height="32" rx="5" fill="#d9b45a" opacity=".18"/>
+        <rect x="470" y="184" width="70" height="32" rx="5" fill="#ff8a6b" opacity=".2"/>
+        <g font-family="Inter,sans-serif">
+          <a href="#modulo-1"><circle cx="34" cy="200" r="10" fill="#d9b45a"/><text class="lbl" x="34" y="240" text-anchor="start" font-size="16" font-weight="600" fill="#e9edf5">Concessão</text><text x="34" y="261" font-size="14" fill="#a9b7d3">Módulo 1</text></a>
+          <a href="#modulo-4"><circle cx="78" cy="200" r="8" fill="#0c1a33" stroke="#d9b45a" stroke-width="3"/><text class="lbl" x="66" y="166" font-size="16" font-weight="600" fill="#e9edf5">180 dias</text><text x="66" y="145" font-size="14" fill="#a9b7d3">nulidade · M4</text></a>
+          <a href="#modulo-3"><circle cx="250" cy="200" r="8" fill="#0c1a33" stroke="#d9b45a" stroke-width="3"/><text class="lbl" x="250" y="240" text-anchor="middle" font-size="16" font-weight="600" fill="#e9edf5">5 anos</text><text x="250" y="261" text-anchor="middle" font-size="14" fill="#a9b7d3">caducidade · M3</text></a>
+          <a href="#modulo-2"><circle cx="410" cy="200" r="8" fill="#0c1a33" stroke="#d9b45a" stroke-width="3"/><text class="lbl" x="440" y="166" text-anchor="middle" font-size="16" font-weight="600" fill="#e9edf5">10º ano</text><text x="440" y="145" text-anchor="middle" font-size="14" fill="#a9b7d3">prorrogação · M2</text></a>
+          <a href="#modulo-2"><circle cx="540" cy="200" r="8" fill="#0c1a33" stroke="#ff8a6b" stroke-width="3"/><text class="lbl" x="566" y="240" text-anchor="end" font-size="16" font-weight="600" fill="#e9edf5">+6 meses</text><text x="566" y="261" text-anchor="end" font-size="14" fill="#a9b7d3">extraordinário</text></a>
+        </g>
+      </svg>
+      <figcaption>A qualquer tempo: transferência (Módulo 5), gestão cadastral e alto renome (Módulo 6) e Protocolo de Madri (Módulo 7).</figcaption>
+    </figure>
+  </div>
+</div>
+
+<style>
+.mods h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-top:28px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(10,20,40,.14)}
+.card img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.card .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .n{font-size:13px;font-weight:600;color:var(--gold)}
+.card h3{font-size:21px}
+.card p{margin:0;font-size:14.5px;color:var(--mute)}
+.card .st{margin-top:auto;padding-top:8px;font-size:13px;font-weight:600;display:flex;justify-content:space-between}
+.card .done{color:var(--ok)}
+</style>
+<section class="mods band" id="modulos" aria-labelledby="modsT">
+  <div class="wrap">
+    <h2 id="modsT">Sete módulos, do certificado ao portfólio internacional</h2>
+    <p class="muted">Estude na ordem sugerida ou vá direto ao tema que o seu caso exige. Ao terminar cada módulo, marque-o como concluído.</p>
+    <div class="grid" id="modGrid"></div>
+  </div>
+</section>
+
+<style>
+.apo{background:var(--bg);scroll-margin-top:72px}
+@media(max-width:700px){.apo{scroll-margin-top:140px}}
+.apo .wrap{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.apo img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 24px rgba(10,20,40,.12)}
+.apo h2{font-size:clamp(26px,3vw,36px);margin-bottom:10px}
+.apo ul{margin:14px 0 20px;padding-left:20px;color:var(--mute);font-size:15px}
+.apo li{margin-bottom:4px}
+.apo .btn-gold{color:#1a1405}
+@media(max-width:700px){.apo .wrap{grid-template-columns:minmax(0,1fr)}.apo img{max-width:220px}}
+</style>
+<section class="apo band" id="apostila" aria-labelledby="apoT">
+  <div class="wrap">
+    <a href="material/apostila-pos-registro-marcas.pdf" data-apostila target="_blank" rel="noopener" aria-label="Abrir a apostila em PDF"><img src="material/apostila-capa.jpg" alt="Capa da apostila Advocacia Estratégica no Pós-Registro de Marcas" loading="lazy" width="497" height="702"></a>
+    <div>
+      <h2 id="apoT">Apostila do curso</h2>
+      <p class="muted">O conteúdo dos sete módulos em texto corrido e linguagem direta, com base no Manual de Marcas do INPI. Serve para estudar junto com os slides e para consultar depois, na rotina do escritório.</p>
+      <ul>
+        <li>16 figuras explicativas e quadros de prazos e códigos de petição</li>
+        <li>Quadro-síntese do pós-registro, glossário e testes rápidos com respostas</li>
+        <li>Remissões aos itens do Manual de Marcas em cada tema</li>
+      </ul>
+      <a class="btn btn-gold" href="material/apostila-pos-registro-marcas.pdf" data-apostila target="_blank" rel="noopener">Baixar a apostila (PDF, 1,7 MB)</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.how{background:var(--soft)}
+.how h2{font-size:clamp(26px,3vw,36px)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+.step{border-top:3px solid var(--gold);padding-top:14px}
+.step h3{font:700 18px/1.3 Inter,sans-serif;margin-bottom:6px}
+.step p{margin:0;color:var(--mute);font-size:15px}
+.base{margin-top:28px;font-size:14px;color:var(--mute)}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="how band" aria-labelledby="howT">
+  <div class="wrap">
+    <h2 id="howT">Como concluir o curso</h2>
+    <div class="steps">
+      <div class="step"><h3>Estude os 7 módulos</h3><p>Cada módulo traz os slides comentados com prazos, códigos de serviço do INPI e fundamentos da LPI. A apostila aprofunda o mesmo conteúdo.</p></div>
+      <div class="step"><h3>Faça a avaliação final</h3><p>Dez questões de casos práticos, com correção imediata e indicação do módulo para revisar. Aprovação com 7 acertos.</p></div>
+      <div class="step"><h3>Gere o certificado</h3><p>Com os módulos concluídos e a aprovação, preencha seus dados e baixe o certificado com o conteúdo programático no verso.</p></div>
+    </div>
+    <p class="base">Base normativa: Lei da Propriedade Industrial (Lei nº 9.279/1996), Manual de Marcas do INPI e Resolução INPI/PR nº 247/2019 (Protocolo de Madri).</p>
+  </div>
+</section>
+</section>
+
+<!-- ======================= MÓDULO ======================= -->
+<section id="v-modulo" data-view="modulo" hidden>
+<style>
+.mhead{background:var(--deep);color:#fff;padding-block:28px 22px}
+.mhead .n{color:var(--gold2);font-weight:600;font-size:14px}
+.mhead h1{font-size:clamp(28px,3.6vw,44px);margin:6px 0 10px;color:#fff}
+.mhead p{margin:0;color:#cfd8ea;max-width:62em;font-size:15.5px}
+.mhead .mapo{margin-top:12px}.mhead .mapo a{color:var(--gold2);font-weight:600;font-size:15px}
+.viewer{background:var(--deep);padding-bottom:28px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;border-radius:10px;background:#000;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 100%;scroll-snap-align:start;margin:0;min-width:0}
+.track img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#0c1a33}
+.ctl{display:flex;align-items:center;gap:12px;margin-top:12px;color:#cfd8ea;flex-wrap:wrap}
+.ctl button{background:#1d3460;color:#fff;border-color:#2b4675}
+.ctl button:disabled{opacity:.4;cursor:default}
+.ctl .cnt{font-variant-numeric:tabular-nums;min-width:5.5em;text-align:center}
+.ctl .ttl{margin-left:auto;font-size:14px;color:#a9b7d3}
+.mbody .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.mbody h2{font:700 19px/1.3 Inter,sans-serif;margin-bottom:12px}
+.toc{list-style:none;margin:0;padding:0;counter-reset:s}
+.toc li{counter-increment:s}
+.toc button{width:100%;justify-content:flex-start;text-align:left;background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 4px;font-weight:500;line-height:1.35;height:auto}
+.toc button::before{content:counter(s);color:var(--gold);font-weight:700;width:1.8em;flex:none}
+.toc button[aria-current=true]{color:var(--gold);font-weight:700}
+.side{display:flex;flex-direction:column;gap:14px}
+.side .box{border:1px solid var(--line);border-radius:12px;padding:18px}
+.side .box p{margin:0 0 12px;color:var(--mute);font-size:15px}
+#doneBtn{background:var(--navy);color:#fff}
+#doneBtn[aria-pressed=true]{background:var(--ok);color:#fff}
+.pager{display:flex;gap:10px;flex-wrap:wrap}
+.pager a{flex:1 1 160px;justify-content:center;border-color:var(--line);color:var(--ink);text-align:center;height:auto;padding:10px 14px;line-height:1.3}
+@media(max-width:860px){.mbody .wrap{grid-template-columns:minmax(0,1fr)}.ctl .ttl{margin-left:0;width:100%}}
+</style>
+<div class="mhead"><div class="wrap"><div class="n" id="mNum"></div><h1 id="mTitle"></h1><p id="mEmenta"></p><p class="mapo"><a id="mApo" href="#" target="_blank" rel="noopener">Ler este módulo na apostila</a></p></div></div>
+<div class="viewer"><div class="wrap">
+  <div class="track" id="track" tabindex="0" aria-label="Slides do módulo"></div>
+  <div class="ctl">
+    <button id="prevS" aria-label="Slide anterior">‹ Anterior</button>
+    <span class="cnt" id="cnt" aria-live="polite"></span>
+    <button id="nextS" aria-label="Próximo slide">Próximo ›</button>
+    <span class="ttl" id="sTitle"></span>
+  </div>
+</div></div>
+<div class="mbody band"><div class="wrap">
+  <div><h2>Roteiro do módulo</h2><ol class="toc" id="toc"></ol></div>
+  <div class="side">
+    <div class="box">
+      <h2>Concluiu o estudo?</h2>
+      <p>Marque o módulo para acompanhar seu progresso. A avaliação final cobre os 7 módulos.</p>
+      <button id="doneBtn" aria-pressed="false">Marcar módulo como concluído</button>
+    </div>
+    <div class="pager" id="pager"></div>
+  </div>
+</div></div>
+</section>
+
+<!-- ======================= AVALIAÇÃO ======================= -->
+<section id="v-avaliacao" data-view="avaliacao" hidden>
+<style>
+.qhead{background:var(--deep);color:#fff;padding-block:32px 26px}
+.qhead h1{font-size:clamp(30px,3.8vw,46px);color:#fff}
+.qhead p{color:#cfd8ea;margin:10px 0 0;max-width:52em}
+.quiz{max-width:860px;margin:0 auto}
+.q{border:1px solid var(--line);border-radius:12px;padding:20px 20px 14px;margin-bottom:18px}
+.q legend{font-weight:600;padding:0;margin-bottom:12px;line-height:1.45;float:left;width:100%}
+.q legend span{color:var(--gold);margin-right:6px}
+.q fieldset{border:0;margin:0;padding:0}
+.q label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:8px;cursor:pointer;border:1px solid transparent;clear:both}
+.q label:hover{background:var(--soft)}
+.q input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--navy)}
+.q label.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.q label.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,transparent)}
+.fb{margin:10px 2px 4px;font-size:15px}
+.fb b.ok{color:var(--ok)}.fb b.no{color:var(--bad)}
+.fb a{color:var(--gold);font-weight:600}
+.res{border-radius:12px;padding:22px;margin-bottom:22px;background:var(--soft);display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.res .big{font:700 46px/1 "Playfair Display",Georgia,serif}
+.res p{margin:0}
+.qact{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.qact .btn-line{color:var(--ink)}
+#sendQ{background:var(--navy);color:#fff}
+.miss{color:var(--bad);font-size:14px;margin-top:8px}
+</style>
+<div class="qhead"><div class="wrap"><h1>Avaliação final</h1><p>Dez questões sobre casos práticos do pós-registro. Cada questão vale 1 ponto; a aprovação exige 7 acertos. Você pode refazer a avaliação quantas vezes precisar.</p></div></div>
+<div class="band"><div class="wrap"><div class="quiz">
+  <div class="res" id="res" hidden></div>
+  <form id="qForm" novalidate></form>
+  <div class="qact">
+    <button id="sendQ" type="submit" form="qForm">Corrigir avaliação</button>
+    <button id="redoQ" class="btn-line" type="button" hidden>Refazer</button>
+  </div>
+  <p class="miss" id="miss" hidden></p>
+</div></div></div>
+</section>
+
+<!-- ======================= CERTIFICADO ======================= -->
+<section id="v-certificado" data-view="certificado" hidden>
+<style>
+.chead{background:var(--deep);color:#fff;padding-block:32px 26px}
+.chead h1{font-size:clamp(30px,3.8vw,46px);color:#fff}
+.chead p{color:#cfd8ea;margin:10px 0 0;max-width:52em}
+.cgrid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:start}
+.req{list-style:none;padding:0;margin:0 0 20px}
+.req li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.req li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--mute);margin-top:2px}
+.req li.ok::before{background:var(--ok);border-color:var(--ok);box-shadow:inset 0 0 0 3px var(--bg)}
+.cform label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+.cform input,.cform select{width:100%;font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.row2{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px}
+.cform .hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.cform .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#dlCert{background:var(--navy);color:#fff}
+#dlCert:disabled{opacity:.45;cursor:not-allowed}
+#copyCert{color:var(--ink)}
+.msg{font-size:14px;margin-top:10px;min-height:1.4em}
+.paper{background:#e9e6dc;border-radius:12px;padding:clamp(10px,2vw,22px)}
+.sheet{background:#fff;color:#1b2a44;aspect-ratio:297/210;position:relative;container-type:inline-size;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.sheet .in{position:absolute;inset:2.4cqw;border:.5cqw solid #1b365d;padding:1.1cqw}
+.sheet .in2{height:100%;border:.15cqw solid #b8923a;display:flex;flex-direction:column;align-items:center;text-align:center;padding:3cqw 5cqw 2cqw}
+.sheet .k{font-size:1.25cqw;font-weight:700;color:#b8923a;letter-spacing:.06em}
+.sheet .t{font:700 4.4cqw/1.1 Inter,sans-serif;color:#1b365d;margin:.8cqw 0 .6cqw}
+.sheet .s{font-size:1.5cqw;color:#5d6b85}
+.sheet .rule{width:14cqw;height:.18cqw;background:#b8923a;margin:2.2cqw 0}
+.sheet .c{font-size:1.7cqw}
+.sheet .nm{font:700 3.2cqw/1.2 Inter,sans-serif;color:#1b365d;margin:.8cqw 0 .4cqw}
+.sheet .id{font-size:1.15cqw;color:#5d6b85}
+.sheet .cur{font:700 2.1cqw/1.2 Inter,sans-serif;color:#1b365d;margin:1.6cqw 0 1cqw}
+.sheet .tx{font-size:1.55cqw;line-height:1.6;max-width:84cqw}
+.sheet .sig{display:flex;justify-content:space-between;width:100%;margin-top:auto;gap:6cqw}
+.sheet .sig div{flex:1;border-top:.12cqw solid #5d6b85;padding-top:.6cqw;font-size:1.2cqw;color:#5d6b85}
+.sheet .sig b{display:block;color:#1b365d;font-size:1.25cqw}
+.sheet .code{width:100%;margin-top:1.6cqw;padding:.7cqw;background:#f2f4f8;border-top:.12cqw solid #b8923a;font-size:1.05cqw;color:#5d6b85}
+.sheet .wm{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:800 7cqw/1 Inter,sans-serif;color:rgba(184,146,58,.13);transform:rotate(-18deg)}
+@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="chead"><div class="wrap"><h1>Certificado de conclusão</h1><p>Disponível depois de concluir os 7 módulos e obter pelo menos 70% na avaliação final. Os dados digitados ficam só neste navegador e não são enviados a lugar nenhum.</p></div></div>
+<div class="band"><div class="wrap cgrid">
+  <div>
+    <ul class="req" id="reqList"></ul>
+    <form class="cform" id="cForm" novalidate>
+      <label for="cNome">Nome completo</label>
+      <input id="cNome" name="cNome" autocomplete="name" maxlength="90">
+      <div class="row2">
+        <div><label for="cUf">OAB/UF</label>
+          <select id="cUf" name="cUf"></select></div>
+        <div><label for="cOab">Nº de inscrição</label><input id="cOab" name="cOab" inputmode="numeric" maxlength="12"></div>
+      </div>
+      <label for="cCpf">CPF</label>
+      <input id="cCpf" name="cCpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00">
+      <p class="hint">Campos conforme o modelo de certificado do curso.</p>
+      <div class="acts">
+        <button type="button" id="dlCert">Baixar certificado</button>
+        <button type="button" id="copyCert" class="btn-line">Copiar texto</button>
+      </div>
+      <p class="msg" id="cMsg" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="paper"><div class="sheet" id="sheet" aria-label="Pré-visualização do certificado"></div></div>
+</div></div>
+</section>
+
+</main>
+
+<style>
+.foot{background:var(--deep);color:#a9b7d3;font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;padding-block:26px}
+.foot b{color:#fff;font-weight:600}
+</style>
+<footer class="foot"><div class="wrap">
+  <span><b>Advocacia Estratégica no Pós-Registro de Marcas</b> · curso de formação profissional (produto técnico-tecnológico)</span>
+  <span>Protótipo · versão de dezembro de 2026</span>
+</div></footer>
+
+<script>
+{
+/* ---------- configuração do curso: ajuste aqui ---------- */
+const CONFIG = {
+  cargaHoraria: '',            /* ex.: '40 horas' — vazio omite a frase no certificado */
+  coordenacao: 'Coordenação do curso',
+  instituicao: 'Instituição certificadora',
+  notaMinima: 7
+};
+
+const MODS = [
+  {t:'Do Depósito Inteligente à Concessão e Deveres do Titular', d:'Impacto do formulário inteligente de depósito com IA do INPI; expedição do certificado e contagem da vigência de 10 anos na RPI; os três deveres essenciais do titular (art. 133, uso em até 5 anos e procurador no Brasil — art. 217).',
+   s:['O novo paradigma da advocacia de marcas','O fim do depósito mecânico: a IA no INPI','A nova fronteira de valor: o ciclo de vida da marca','Dever essencial 1: prorrogação decenal (art. 133)','Dever essencial 2: a obrigação de uso e a caducidade (art. 143)','Dever essencial 3: a ponte jurisdicional (art. 217)','A nova advocacia: o escudo do pós-registro']},
+  {t:'Manutenção e Prorrogação do Registro', d:'Prorrogação ordinária no último ano de vigência (código 374) e extraordinária em 6 meses (código 375); legitimidade e compatibilidade de atividade na GRU; caducidade/cancelamento parcial ou renúncia pendente; extinção (art. 142, I, da LPI).',
+   s:['Manutenção e prorrogação de registro de marca','O ciclo de 10 anos e as janelas críticas de prorrogação','Matriz diagnóstica: códigos 374 e 375','A armadilha da legitimidade na emissão da GRU','Cuidados críticos: o paradoxo dos processos pendentes','A extinção do registro por fim de vigência','O entregável: emissão do certificado no e-INPI','Checklist de prevenção e performance']},
+  {t:'Defesa contra a Caducidade e Gestão de Provas de Uso', d:'Requisitos do art. 143 da LPI após 5 anos da concessão; período de investigação (código 337); defesa em 60 dias (código 339); provas de uso efetivo e razões legítimas; alteração do caráter distintivo; caducidade parcial (art. 144) e cotitularidade.',
+   s:['Defesa contra a caducidade e gestão de provas de uso','O instituto da caducidade (art. 143 da LPI)','Cronometria da defesa: período de investigação e prazos','Estratégia de defesa I: provas de uso efetivo','Matriz diagnóstica: alteração do caráter distintivo','Estratégia de defesa II: desuso por razões legítimas','Caducidade parcial (art. 144) e regimes especiais','Síntese operacional: fluxograma de defesa (cód. 339)']},
+  {t:'Processo Administrativo de Nulidade (PAN)', d:'Instauração de ofício ou por terceiro em 180 dias da concessão (art. 168 e código 336); competência do Presidente do INPI; contrarrazões em 60 dias (código 3015); prosseguimento após extinção/renúncia (art. 172); precedência (art. 129, §1º) e distintividade adquirida (código 3021).',
+   s:['O processo administrativo de nulidade (PAN)','Fundamentos do PAN: instauração e competência','A linha do tempo processual e o contraditório','O princípio da continuidade do PAN','Nulidade parcial: a restrição de escopo','Teses de ataque: o direito de precedência','Teses de defesa: distintividade adquirida','Síntese e arquitetura da peça perfeita']},
+  {t:'Transferência de Titularidade, Ônus e Operações Societárias', d:'Cessão, incorporação, fusão, cisão, sucessão e falência (código 349); 4 etapas de exame (sobrestamento por bloqueio judicial, requisitos formais, compatibilidade de atividade — art. 134, e risco de cancelamento pelo art. 135 da LPI); ônus (código 380) e divisão de processo.',
+   s:['Transferência de titularidade e operações societárias','A matriz probatória: as 6 modalidades de transferência','Arquitetura do protocolo: dominando o código 349','O funil de exame do INPI: 4 etapas de validação','Etapa 3: legitimidade e objeto social','Etapa 4: a guilhotina do artigo 135','Engenharia societária: transferência com divisão de processo','Marcas como garantia: limitações e ônus (código 380)','Síntese estratégica: o fluxograma de transferência']},
+  {t:'Gestão Cadastral, Renúncias, Procurações e Alto Renome', d:'Atualização no e-INPI; alteração de nome/endereço (código 348) e retificações (366 e 378); renúncia total (388), parcial (3018) e desistência (384); gestão de mandatos (381, 385 e 387); pedido autônomo de Alto Renome (código 393), pesquisa quantitativa e vigência de 10 anos.',
+   s:['Gestão cadastral, mandatos, renúncias e alto renome','A regra de ouro e a gestão cadastral','Controle e gestão de mandatos','Atos de disposição: desistências e renúncias','O ápice do ativo: pedido autônomo de alto renome','A anatomia da prova máxima: pesquisa quantitativa','Síntese estratégica do módulo 6']},
+  {t:'Pós-Registro no Sistema Internacional (Protocolo de Madri)', d:'Designações do Brasil com exame em até 18 meses e manifestação em 60 dias; prorrogação na Secretaria Internacional (Formulário MM11) e prazo extraordinário de 6 meses; alterações cadastrais e de titularidade (art. 135 da LPI); substituição (art. 4bis(2)) e transformação em 3 meses (art. 9quinquies).',
+   s:['Pós-registro internacional no Protocolo de Madri','A porta de entrada: concessão de designações do Brasil','Manutenção do direito: prorrogação via Secretaria Internacional','Gestão cadastral e transmissão: a trava do art. 135 da LPI','Estratégia de consolidação: anotação de substituição','A grande salvaguarda: transformação (art. 9quinquies)','Matriz de bolso: prazos e dispositivos']}
+];
+
+/* a alternativa correta é sempre a primeira (a); a ordem é embaralhada na tela */
+const QS = [
+  {m:6,q:'Um advogado precisa realizar a prorrogação de um registro de marca, mas nota que a razão social do titular mudou recentemente. De acordo com a Regra de Ouro da Gestão Cadastral no e-INPI, qual procedimento deve ser adotado antes da emissão da GRU de prorrogação?',
+   o:['Atualizar previamente os dados cadastrais no e-INPI via Código 348, garantindo que a GRU reflita a situação cadastral exata.','Emitir a GRU de prorrogação com os dados antigos e solicitar a retificação por erro do usuário via Código 378 após a concessão.','Requerer a retificação por falha do INPI via Código 366 juntamente com a petição de prorrogação.','Anexar a alteração contratual diretamente na petição de prorrogação, dispensando a necessidade de alteração cadastral autônoma.'],
+   e:'Os dados impressos no certificado espelham o cadastro no momento da geração da GRU; por isso a alteração cadastral (código 348) vem antes de qualquer GRU vinculada.'},
+  {m:2,q:'Durante a janela do décimo ano de vigência de uma marca registrada em duas classes, o titular descobre que uma das classes está sofrendo um pedido de Caducidade Parcial pendente de recurso. Qual deve ser a conduta na emissão da retribuição de prorrogação?',
+   o:['Efetuar o pagamento da taxa de prorrogação cobrindo todas as classes originais, inclusive a classe contestada no processo de caducidade.','Pagar a prorrogação apenas para a classe incontestada e aguardar a decisão final do recurso para recolher a taxa da classe sob caducidade.','Solicitar o sobrestamento do prazo de prorrogação até o julgamento definitivo do recurso de caducidade parcial pelo INPI.','Protocolar a renúncia parcial da classe contestada antes de recolher a GRU de prorrogação para reduzir os custos operacionais.'],
+   e:'Regra de ouro do Módulo 2: com caducidade, cancelamento ou renúncia parcial pendente, a prorrogação cobre todas as classes originais, inclusive as contestadas.'},
+  {m:3,q:'Um terceiro com legítimo interesse protocolou um requerimento de caducidade (Código 337) contra o registro de uma marca concedida há 7 anos. Ao estruturar a manifestação de defesa (Código 339), qual é o período exato cujas provas de uso efetivo serão examinadas pelo INPI?',
+   o:['Exatamente os 5 anos retroativos contados da data de protocolo do requerimento de caducidade.','Todo o período decorrido desde a data de concessão do registro até o dia da notificação na RPI.','Apenas os 60 dias contínuos abertos pela notificação do INPI para a apresentação da defesa.','Os primeiros 5 anos de vigência do registro, conhecidos como zona de blindagem inicial.'],
+   e:'A zona de investigação compreende exatamente os 5 anos anteriores à data da petição de caducidade; apenas as provas desse período importam.'},
+  {m:3,q:'Durante a auditoria de defesa em um processo de caducidade, constata-se que a empresa titular não comercializou os produtos cobertos por um período de 3 anos devido a um evento imprevisto e incontrolável classificado como força maior. De acordo com o Manual de Marcas do INPI, como essa justificativa deve ser fundamentada?',
+   o:['A comprovação do fato de força maior deve cobrir mais de 50% do período investigado ou, se cobrir menos, exige-se a demonstração de atos de retomada iminente do uso.','Qualquer período demonstrado de força maior afasta integralmente a caducidade, independentemente do tempo de duração ou de provas de retomada.','A alegação de crise financeira substancial da empresa e a reorganização de seu portfólio são aceitas pelo INPI como hipóteses válidas de força maior.','Em marcas sob regime de cotitularidade, basta comprovar que a força maior atingiu um dos cotitulares para amparar todo o registro.'],
+   e:'A força maior deve cobrir pelo menos metade do período de 5 anos investigado; se cobrir menos, o titular precisa provar retomada iminente (contratos, compra de matéria-prima, marketing).'},
+  {m:4,q:'Um processo administrativo de nulidade (PAN) foi instaurado por um concorrente sob o Código 336. No decorrer do trâmite, o titular do registro atacado resolveu protocolar a renúncia total da marca para encerrar o litígio, e o autor do PAN pediu a desistência da ação. Diante do Princípio da Continuidade do PAN (Art. 172 da LPI), como o INPI procederá?',
+   o:['O INPI analisará se há indícios de infração à LPI; caso existam, a desistência será rejeitada e o órgão assumirá a titularidade do PAN, prosseguindo de ofício.','O PAN será extinto imediatamente sem julgamento de mérito, pois a renúncia total do registro esvazia o objeto do processo administrativo.','A desistência será homologada automaticamente pelo INPI, pois o interesse privado das partes prevalece no âmbito do contencioso administrativo.','O Presidente do INPI extinguirá o processo e converterá o registro em pedido de caducidade ex officio.'],
+   e:'Pelo art. 172 da LPI, o PAN prossegue mesmo após extinção ou renúncia; havendo indício de infração, a desistência é rejeitada e o INPI segue de ofício.'},
+  {m:5,q:'A empresa \u2018Alfa Ltda.\u2019 é titular das marcas registradas \u2018AURA\u2019 para vestuário e \u2018AURA FIT\u2019 para calçados esportivos. Ao negociar a venda da marca \u2018AURA\u2019 para a empresa \u2018Beta S.A.\u2019, as partes protocolaram a transferência no INPI sem incluir a marca \u2018AURA FIT\u2019. Qual é a consequência jurídica dessa operação com base no Artigo 135 da LPI?',
+   o:['A marca \u2018AURA FIT\u2019 deixada em nome do cedente sofrerá cancelamento de ofício pelo INPI por quebra da regra da universalidade da cessão.','A cessão da marca \u2018AURA\u2019 será indeferida e o titular original receberá uma multa por fracionamento indevido de portfólio.','A marca \u2018AURA FIT\u2019 será automaticamente transferida para o cessionário \u2018Beta S.A.\u2019 juntamente com o registro principal.','A operação será mantida sem restrições, pois a diferença entre os sufixos e a especificação dos produtos afasta o risco de colidência no mercado.'],
+   e:'A cessão deve abranger todos os registros e pedidos do cedente de marcas iguais ou semelhantes para produtos afins; os deixados para trás são cancelados de ofício (registros) ou arquivados (pedidos).'},
+  {m:5,q:'Na execução de uma transferência de titularidade de marca no INPI utilizando o Código 349, qual aspecto formal referente ao peticionamento e à emissão da Guia de Recolhimento da União (GRU) deve ser rigorosamente observado?',
+   o:['O peticionamento é dever do cessionário (adquirente), e a GRU deve ser emitida obrigatoriamente sob o seu CPF ou CNPJ antes do protocolo.','A emissão da GRU deve ser realizada exclusivamente no cadastro do cedente (antigo titular), pois o registro ainda está vinculado à sua conta.','Cada registro incluído em um contrato de cessão exige o protocolo de uma petição de Código 349 totalmente independente e isolada.','O contrato de cessão deve obrigatoriamente possuir firma reconhecida em cartório de todas as testemunhas para ser aceito na auditoria do INPI.'],
+   e:'Protagonismo do cessionário: ele (ou seu procurador) peticiona, e a GRU sai no CNPJ/CPF dele. Uma única petição pode reunir vários processos.'},
+  {m:6,q:'Uma grande corporação pretende pleitear a declaração de Alto Renome (Código 393) para sua marca principal no INPI. Para atender aos rígidos parâmetros de validade da prova máxima (Pesquisa Quantitativa de Opinião Pública), qual requisito metodológico é obrigatório?',
+   o:['A amostragem da pesquisa deve abranger todas as 5 regiões do Brasil, englobando obrigatoriamente o interior do país e um piso mínimo de 2.000 entrevistados.','A amostragem pode ser restrita aos clientes ativos cadastrados na base de dados de fidelidade da marca, garantindo maior assertividade probatória.','A pesquisa de mercado pode ter sido realizada há no máximo 5 anos da data do protocolo do requerimento de Alto Renome.','Pesquisas de opinião conduzidas por via telefônica são aceitas indistintamente para averiguar marcas nominativas, figurativas ou mistas.'],
+   e:'A pesquisa exige confiança mínima de 95%, ao menos 2.000 entrevistados, as 5 regiões com o interior, aplicação há no máximo 2 anos e público geral; telefone só para marcas nominativas.'},
+  {m:7,q:'No âmbito do pós-registro internacional via Protocolo de Madri (Resolução INPI/PR nº 247/2019), o registro base de um titular brasileiro mantido na origem foi definitivamente cancelado no 3º ano de vigência. Qual mecanismo de salvaguarda o titular possui para evitar a perda da proteção no exterior?',
+   o:['Requerer a Transformação da designação (Art. 9quinquies) em depósito nacional no prazo peremptório de 3 meses do cancelamento central, mantendo as datas originais.','Solicitar a Anotação de Substituição diretamente na Secretaria Internacional da OMPI no prazo de 60 dias.','Emitir uma nova GRU no INPI solicitando a renovação extraordinária da marca internacional caducada.','Apresentar contrarrazões de nulidade perante a Secretaria Internacional demonstrando o uso efetivo da marca no Brasil.'],
+   e:'No ataque central (cancelamento na origem nos primeiros 5 anos), a transformação em até 3 meses converte a designação sem perda da data e da prioridade.'},
+  {m:1,q:'De acordo com o Artigo 217 da LPI e as diretrizes do pós-registro, qual é a obrigação contínua imperativa imposta às empresas ou pessoas físicas domiciliadas no exterior que possuem marcas registradas no INPI?',
+   o:['Manter permanentemente procurador qualificado e domiciliado no Brasil com poderes expressos para receber citações judiciais e administrativas.','Renovar a procuração do representante legal no INPI a cada 2 anos, independentemente da validade estipulada no instrumento privado.','Apresentar comprovante anual de arrecadação fiscal do país de origem traduzido por tradutor juramentado.','Constituir obrigatoriamente uma filial ou subsidiária societária em território brasileiro no prazo máximo de 60 dias da concessão.'],
+   e:'O art. 217 exige procurador qualificado e domiciliado no Brasil, com poderes para receber citações; a inobservância leva à extinção do registro (art. 142, IV).'}
+];
+
+const UFS = 'AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ');
+const KEY = 'curso-pos-registro-marcas-v1';
+const $ = id => document.getElementById(id);
+/* página inicial de cada módulo no PDF da apostila */
+const APO_PG = [6, 9, 11, 17, 20, 24, 27];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let st = {done:[], best:null};
+try { const raw = localStorage.getItem(KEY); if (raw) st = Object.assign(st, JSON.parse(raw)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const isDone = n => st.done.includes(n);
+const passed = () => st.best !== null && st.best >= CONFIG.notaMinima;
+
+/* ---------- progresso ---------- */
+function paintProgress() {
+  const k = st.done.length;
+  $('progBar').style.width = (k / 7 * 100) + '%';
+  $('progTxt').textContent = k + ' de 7 módulos';
+  const next = [1,2,3,4,5,6,7].find(n => !isDone(n));
+  const cta = $('ctaStart');
+  if (k === 0) { cta.href = '#modulo-1'; cta.textContent = 'Começar pelo Módulo 1'; }
+  else if (next) { cta.href = '#modulo-' + next; cta.textContent = 'Continuar no Módulo ' + next; }
+  else { cta.href = passed() ? '#certificado' : '#avaliacao'; cta.textContent = passed() ? 'Emitir certificado' : 'Fazer a avaliação final'; }
+}
+
+/* ---------- grade de módulos ---------- */
+function paintGrid() {
+  $('modGrid').innerHTML = MODS.map((m, i) => {
+    const n = i + 1;
+    return `<a class="card" href="#modulo-${n}">
+      <img src="slides/m${n}-1.jpg" alt="Capa do Módulo ${n}" loading="lazy">
+      <div class="bd"><span class="n">Módulo ${n}</span><h3>${esc(m.t)}</h3><p>${esc(m.d)}</p>
+      <span class="st"><span class="muted">${m.s.length} slides</span>${isDone(n) ? '<span class="done">Concluído</span>' : '<span class="muted">A estudar</span>'}</span></div></a>`;
+  }).join('');
+}
+
+/* ---------- visualizador de módulo ---------- */
+let cur = 1, slide = 0;
+function openModule(n) {
+  cur = n; slide = 0;
+  const m = MODS[n - 1];
+  $('mNum').textContent = 'Módulo ' + n + ' de 7';
+  $('mTitle').textContent = m.t;
+  $('mEmenta').textContent = m.d;
+  $('mApo').href = 'material/apostila-pos-registro-marcas.pdf#page=' + APO_PG[n - 1];
+  $('mApo').textContent = 'Ler o Módulo ' + n + ' na apostila (p. ' + APO_PG[n - 1] + ') ›';
+  $('track').innerHTML = m.s.map((t, i) => `<figure><img src="slides/m${n}-${i + 1}.jpg" alt="${esc(t)}" ${i > 1 ? 'loading="lazy"' : ''}></figure>`).join('');
+  $('track').scrollLeft = 0;
+  $('toc').innerHTML = m.s.map((t, i) => `<li><button type="button" data-s="${i}">${esc(t)}</button></li>`).join('');
+  const prev = n > 1 ? `<a class="btn btn-line" href="#modulo-${n - 1}">‹ Módulo ${n - 1}</a>` : '';
+  const next = n < 7 ? `<a class="btn btn-line" href="#modulo-${n + 1}">Módulo ${n + 1} ›</a>` : `<a class="btn btn-line" href="#avaliacao">Avaliação final ›</a>`;
+  $('pager').innerHTML = prev + next;
+  paintDone(); paintSlide();
+}
+function paintSlide() {
+  const m = MODS[cur - 1];
+  $('cnt').textContent = (slide + 1) + ' / ' + m.s.length;
+  $('sTitle').textContent = m.s[slide];
+  $('prevS').disabled = slide === 0;
+  $('nextS').disabled = slide === m.s.length - 1;
+  document.querySelectorAll('#toc button').forEach((b, i) => b.setAttribute('aria-current', i === slide ? 'true' : 'false'));
+}
+function goSlide(i) {
+  const figs = $('track').children;
+  slide = Math.max(0, Math.min(figs.length - 1, i));
+  $('track').scrollTo({left: figs[slide].offsetLeft, behavior: 'smooth'});
+  paintSlide();
+}
+function paintDone() {
+  const d = isDone(cur), b = $('doneBtn');
+  b.setAttribute('aria-pressed', d ? 'true' : 'false');
+  b.textContent = d ? 'Módulo concluído ✓' : 'Marcar módulo como concluído';
+}
+$('prevS').addEventListener('click', () => goSlide(slide - 1));
+$('nextS').addEventListener('click', () => goSlide(slide + 1));
+$('toc').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { goSlide(+b.dataset.s); $('track').scrollIntoView({behavior:'smooth', block:'center'}); } });
+let scrollT;
+$('track').addEventListener('scroll', () => { clearTimeout(scrollT); scrollT = setTimeout(() => { const t = $('track'); const i = Math.round(t.scrollLeft / t.clientWidth); if (i !== slide) { slide = i; paintSlide(); } }, 80); });
+document.addEventListener('keydown', e => {
+  if ($('v-modulo').hidden || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (e.key === 'ArrowRight') goSlide(slide + 1);
+  if (e.key === 'ArrowLeft') goSlide(slide - 1);
+});
+$('doneBtn').addEventListener('click', () => {
+  st.done = isDone(cur) ? st.done.filter(x => x !== cur) : [...st.done, cur].sort((a, b) => a - b);
+  save(); paintDone(); paintProgress(); paintGrid();
+});
+
+/* ---------- avaliação ---------- */
+let order = [];
+function shuffle(a) { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
+function buildQuiz() {
+  order = QS.map(q => shuffle(q.o.map((_, i) => i)));
+  $('qForm').innerHTML = QS.map((q, qi) => `<div class="q" id="q${qi}"><fieldset><legend><span>${qi + 1}.</span>${esc(q.q)}</legend>
+    ${order[qi].map(oi => `<label><input type="radio" name="r${qi}" id="r${qi}_${oi}" value="${oi}"><span>${esc(q.o[oi])}</span></label>`).join('')}
+    </fieldset><div class="fb" id="fb${qi}" hidden></div></div>`).join('');
+  $('res').hidden = true; $('redoQ').hidden = true; $('sendQ').hidden = false; $('miss').hidden = true;
+}
+$('qForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const ans = QS.map((_, qi) => { const c = document.querySelector(`input[name=r${qi}]:checked`); return c ? +c.value : null; });
+  const blank = ans.map((a, i) => a === null ? i + 1 : 0).filter(Boolean);
+  if (blank.length) { $('miss').hidden = false; $('miss').textContent = 'Responda a todas as questões. Faltam: ' + blank.join(', ') + '.'; $('q' + (blank[0] - 1)).scrollIntoView({behavior:'smooth', block:'center'}); return; }
+  $('miss').hidden = true;
+  let score = 0;
+  QS.forEach((q, qi) => {
+    const ok = ans[qi] === 0; if (ok) score++;
+    document.querySelectorAll(`#q${qi} label`).forEach(l => { const v = +l.querySelector('input').value; l.classList.toggle('right', v === 0); l.classList.toggle('wrong', v === ans[qi] && !ok); l.querySelector('input').disabled = true; });
+    const fb = $('fb' + qi); fb.hidden = false;
+    fb.innerHTML = (ok ? '<b class="ok">Correto.</b> ' : '<b class="no">Incorreto.</b> ') + esc(q.e) + ` <a href="#modulo-${q.m}">Revisar o Módulo ${q.m}</a>`;
+  });
+  st.best = Math.max(st.best ?? 0, score); save();
+  const ok = score >= CONFIG.notaMinima;
+  $('res').hidden = false;
+  $('res').innerHTML = `<span class="big">${score}/10</span><div><p><b>${ok ? 'Aprovado(a).' : 'Ainda não foi desta vez.'}</b> ${ok ? 'Você atingiu a nota mínima.' : 'A aprovação exige ' + CONFIG.notaMinima + ' acertos; revise os módulos indicados e refaça.'}</p>
+    <p class="muted">Melhor resultado registrado neste navegador: ${st.best}/10.</p>${ok ? '<p style="margin-top:10px"><a class="btn btn-gold" href="#certificado">Ir para o certificado</a></p>' : ''}</div>`;
+  $('sendQ').hidden = true; $('redoQ').hidden = false;
+  $('res').scrollIntoView({behavior:'smooth', block:'start'});
+  paintProgress();
+});
+$('redoQ').addEventListener('click', () => { buildQuiz(); $('qForm').scrollIntoView({behavior:'smooth'}); });
+
+/* ---------- certificado ---------- */
+$('cUf').innerHTML = UFS.map(u => `<option ${u === 'AP' ? 'selected' : ''}>${u}</option>`).join('');
+const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const hoje = () => { const d = new Date(); return d.getDate() + ' de ' + MESES[d.getMonth()] + ' de ' + d.getFullYear(); };
+function code(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } const x = (h >>> 0).toString(36).toUpperCase().padStart(7, '0'); return 'PRM-' + x.slice(0, 4) + '-' + x.slice(4); }
+function maskCpf(v) { const d = v.replace(/\D/g, '').slice(0, 11); return d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2'); }
+function data() {
+  return {nome: $('cNome').value.trim(), uf: $('cUf').value, oab: $('cOab').value.trim(), cpf: $('cCpf').value.trim()};
+}
+function certText(d) {
+  const ch = CONFIG.cargaHoraria ? `com carga horária total de ${CONFIG.cargaHoraria}, ` : '';
+  return `${ch}concluído em ${hoje()}, abrangendo os procedimentos administrativos posteriores à concessão de registro no INPI, fundamentados no Manual de Marcas e na Lei da Propriedade Industrial (Lei nº 9.279/1996).`;
+}
+function idLine(d) {
+  const parts = [];
+  if (d.oab) parts.push(`inscrito(a) na OAB/${d.uf} sob o nº ${d.oab}`);
+  if (d.cpf) parts.push(`CPF nº ${d.cpf}`);
+  return (parts.length ? parts.join(' e ') + ', ' : '') + 'concluiu com êxito o curso';
+}
+function eligible() { return st.done.length === 7 && passed(); }
+function paintCert() {
+  const d = data(), ok = eligible();
+  $('reqList').innerHTML = [
+    [st.done.length === 7, `Módulos concluídos: ${st.done.length} de 7`],
+    [passed(), `Avaliação final: ${st.best === null ? 'não realizada' : 'melhor nota ' + st.best + '/10'} (mínimo ${CONFIG.notaMinima})`],
+    [!!d.nome, 'Nome completo preenchido']
+  ].map(([k, t]) => `<li class="${k ? 'ok' : ''}">${esc(t)}</li>`).join('');
+  $('dlCert').disabled = !(ok && d.nome);
+  $('sheet').innerHTML = `<div class="in"><div class="in2">
+    <div class="k">FORMAÇÃO JURÍDICA ESPECIALIZADA • PROPRIEDADE INDUSTRIAL</div>
+    <div class="t">CERTIFICADO DE CONCLUSÃO</div>
+    <div class="s">Conferido ao concluir integralmente os módulos teóricos e a avaliação final de aproveitamento</div>
+    <div class="rule"></div>
+    <div class="c">Certificamos que</div>
+    <div class="nm">${esc(d.nome || 'Nome completo do(a) aluno(a)')}</div>
+    <div class="id">${esc(idLine(d))}</div>
+    <div class="cur">Advocacia Estratégica no Pós-Registro de Marcas</div>
+    <div class="tx">${esc(certText(d))}</div>
+    <div class="sig"><div><b>${esc(CONFIG.coordenacao)}</b>Coordenação Acadêmica — Propriedade Industrial</div><div><b>${esc(CONFIG.instituicao)}</b>Emissão e Registro de Certificação</div></div>
+    <div class="code">Código de controle: ${esc(code(d.nome + d.oab + st.best))} • Avaliação final: ${st.best === null ? '—' : st.best * 10 + '%'} • Módulos: ${st.done.length} de 7</div>
+  </div></div>${ok ? '' : '<div class="wm">PRÉ-VISUALIZAÇÃO</div>'}`;
+}
+['cNome','cUf','cOab'].forEach(id => $(id).addEventListener('input', paintCert));
+$('cCpf').addEventListener('input', e => { e.target.value = maskCpf(e.target.value); paintCert(); });
+
+function certHtml(d) {
+  const rows = MODS.map((m, i) => `<tr><td>Módulo ${i + 1}</td><td><b>${esc(m.t)}</b></td><td>${esc(m.d)}</td></tr>`).join('');
+  return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Certificado - ${esc(d.nome)}</title><style>
+@page{size:A4 landscape;margin:0}body{margin:0;font-family:Inter,Arial,sans-serif;color:#1b2a44}
+.pg{width:297mm;height:210mm;padding:9mm;box-sizing:border-box;page-break-after:always}
+.b1{height:100%;border:2mm solid #1b365d;padding:2.5mm;box-sizing:border-box}.b2{height:100%;border:.5mm solid #b8923a;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;padding:12mm 18mm 8mm}
+.k{font-size:9pt;font-weight:700;color:#b8923a;letter-spacing:.06em}.t{font-size:30pt;font-weight:700;color:#1b365d;margin:3mm 0 2mm}.s{font-size:11pt;color:#5d6b85}
+.rule{width:50mm;height:.6mm;background:#b8923a;margin:8mm 0}.c{font-size:12pt}.nm{font-size:22pt;font-weight:700;color:#1b365d;margin:3mm 0 1.5mm}.id{font-size:9pt;color:#5d6b85}
+.cur{font-size:15pt;font-weight:700;color:#1b365d;margin:6mm 0 3mm}.tx{font-size:11pt;line-height:1.6;max-width:230mm}
+.sig{display:flex;gap:25mm;width:100%;margin-top:auto}.sig div{flex:1;border-top:.4mm solid #5d6b85;padding-top:2mm;font-size:8.5pt;color:#5d6b85}.sig b{display:block;color:#1b365d;font-size:9pt}
+.code{width:100%;margin-top:6mm;padding:2.5mm;background:#f2f4f8;border-top:.4mm solid #b8923a;font-size:8pt;color:#5d6b85}
+h2{font-size:13pt;color:#1b365d;margin:0 0 2mm}.sub{font-size:9pt;color:#5d6b85;margin:0 0 4mm}
+table{border-collapse:collapse;width:100%;font-size:8.6pt}th{background:#1b365d;color:#fff;text-align:left;padding:2mm}td{border-bottom:.3mm solid #dcd8cc;padding:2mm;vertical-align:top}td:first-child{white-space:nowrap;color:#b8923a;font-weight:700}
+.ft{display:flex;justify-content:space-between;margin-top:5mm;font-size:9pt}
+.pg2{padding:14mm 16mm}</style></head><body>
+<div class="pg"><div class="b1"><div class="b2">${$('sheet').querySelector('.in2').innerHTML}</div></div></div>
+<div class="pg pg2"><h2>CONTEÚDO PROGRAMÁTICO E APROVEITAMENTO</h2>
+<p class="sub">Curso: Advocacia Estratégica no Pós-Registro de Marcas • Base normativa: Manual de Marcas do INPI, LPI (Lei nº 9.279/1996) e Resolução INPI/PR nº 247/2019</p>
+<table><thead><tr><th>Módulo</th><th>Título do módulo</th><th>Ementa e tópicos abordados</th></tr></thead><tbody>${rows}</tbody></table>
+<div class="ft"><span>Avaliação final: <b>${st.best * 10}%</b></span><span>Frequência / módulos concluídos: <b>7 de 7</b></span><span>Local e data de emissão: <b>${esc(hoje())}</b></span></div></div>
+<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`;
+}
+let dl = null;
+{ const p = window.claude?.use?.('downloads'); if (p && p.then) p.then(x => { dl = x; }).catch(() => {}); }
+document.querySelectorAll('[data-apostila]').forEach(a => a.addEventListener('click', async e => {
+  if (!dl) return;
+  e.preventDefault();
+  try { const b = await (await fetch(a.getAttribute('href'))).blob(); await dl.save({filename: 'Apostila - Advocacia Estrategica no Pos-Registro de Marcas.pdf', data: b}); }
+  catch (err) { window.open(a.href, '_blank', 'noopener'); }
+}));
+$('dlCert').addEventListener('click', async () => {
+  const d = data();
+  if (!eligible() || !d.nome) return;
+  const html = certHtml(d);
+  const name = 'Certificado - ' + d.nome.replace(/[^\p{L}\p{N} ]/gu, '').trim() + '.html';
+  try {
+    if (dl) { await dl.save({filename: name, data: new Blob([html], {type: 'text/html'})}); $('cMsg').textContent = 'Certificado salvo. Abra o arquivo no navegador e imprima em PDF (A4 paisagem).'; return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], {type: 'text/html'})); a.download = name; a.click();
+    $('cMsg').textContent = 'Se o download não começar, use "Copiar texto".';
+  } catch (e) { $('cMsg').textContent = 'O download foi recusado. Use "Copiar texto" ou tente novamente.'; }
+});
+$('copyCert').addEventListener('click', async () => {
+  const d = data();
+  const t = `CERTIFICADO DE CONCLUSÃO\nCertificamos que ${d.nome || '(nome)'}, ${idLine(d)} Advocacia Estratégica no Pós-Registro de Marcas, ${certText(d)}`;
+  try { await navigator.clipboard.writeText(t); $('cMsg').textContent = 'Texto copiado.'; } catch (e) { $('cMsg').textContent = 'Não foi possível copiar neste navegador.'; }
+});
+
+/* ---------- rotas ---------- */
+function route() {
+  const h = (location.hash || '#inicio').slice(1);
+  let view = 'inicio', nav = 'inicio';
+  const mm = h.match(/^modulo-([1-7])$/);
+  if (mm) { view = 'modulo'; nav = 'modulos'; openModule(+mm[1]); }
+  else if (h === 'avaliacao') { view = 'avaliacao'; nav = 'avaliacao'; if (!$('qForm').children.length) buildQuiz(); }
+  else if (h === 'certificado') { view = 'certificado'; nav = 'certificado'; paintCert(); }
+  else if (h === 'modulos') { nav = 'modulos'; }
+  else if (h === 'apostila') { nav = 'apostila'; }
+  document.querySelectorAll('[data-view]').forEach(s => s.hidden = s.dataset.view !== view);
+  document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (h === 'modulos' || h === 'apostila') $(h).scrollIntoView(); else window.scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+addEventListener('claude:export', e => e.detail.setRows('#modGrid', MODS.map((m, i) => ({'Módulo': String(i + 1), 'Título': m.t, 'Ementa': m.d, 'Situação': isDone(i + 1) ? 'Concluído' : 'A estudar'}))));
+paintGrid(); paintProgress(); route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
